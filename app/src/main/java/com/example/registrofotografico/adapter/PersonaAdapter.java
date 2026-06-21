@@ -72,6 +72,10 @@ public class PersonaAdapter extends ArrayAdapter<Persona> implements Filterable 
                 convertView.findViewById(
                         R.id.txtCorreoPersona
                 );
+        TextView txtFecha =
+                convertView.findViewById(
+                        R.id.txtFechaPersona
+                );
 
         txtNombre.setText(
                 persona.getNombre()
@@ -79,6 +83,9 @@ public class PersonaAdapter extends ArrayAdapter<Persona> implements Filterable 
 
         txtCorreo.setText(
                 persona.getCorreo()
+        );
+        txtFecha.setText(
+                "🕒 " + persona.getFechaRegistro()
         );
 
         try {

@@ -31,6 +31,15 @@
             android:layout_height="wrap_content"
             android:textSize="14sp" />
 
+        <TextView
+            android:id="@+id/txtFechaPersona"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2026-06-21 10:30"
+            android:textSize="12sp"
+            android:textColor="#757575"
+            android:layout_marginTop="2dp"/>
+
     </LinearLayout>
 
 </LinearLayout>

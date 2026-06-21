@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import com.example.registrofotografico.R;
 import com.example.registrofotografico.adapter.PersonaAdapter;
@@ -21,6 +22,7 @@ public class ListaPersonasActivity extends AppCompatActivity {
 
     private ListView listaPersonas;
     private EditText txtBuscar;
+    private TextView txtTotalRegistros;
 
     private PersonaDAO personaDAO;
 
@@ -39,6 +41,7 @@ public class ListaPersonasActivity extends AppCompatActivity {
         listaPersonas = findViewById(R.id.listaPersonas);
 
         txtBuscar = findViewById(R.id.txtBuscar);
+        txtTotalRegistros = findViewById(R.id.txtTotalRegistros);
 
         personaDAO = new PersonaDAO(this);
 
@@ -128,6 +131,10 @@ public class ListaPersonasActivity extends AppCompatActivity {
     private void cargarDatos() {
 
         lista = personaDAO.obtenerPersonas();
+
+        txtTotalRegistros.setText(
+                "Total de registros: " + lista.size()
+        );
 
         if (adapter == null) {
 
